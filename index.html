@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+           margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Kanit', sans-serif;
+    overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #ffd1ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    cursor: url('https://cur.cursors-4u.net/symbols/sym-9/sym847.cur'), auto;
+        }
+ 
+       
+        .container {
+    text-align: center;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 60px; /* กันพื้นที่ไว้ไม่ให้ปุ่มดีดไปมา */
+}
+
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .love-button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+         
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .love-button:active {
+            transform: scale(0.9);
+        }
+
+        /* หัวใจที่จะลอยขึ้นมา */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            user-select: none;
+            pointer-events: none;
+            animation: moveUp 3s linear forwards;
+        }
+
+        @keyframes moveUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        body {
+    background: linear-gradient(-45deg, #ffc1e3, #ffffff, #ffc1e3, #ffebee);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.typewriter {
+    display: inline-block;
+    border-right: 3px solid #d32f2f; /* เส้นขีดตรงตัวหนังสือ */
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: #d32f2f; }
+}
+@keyframes fadeOut {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-20px); }
+}
+.love-button {
+    /* เพิ่มเอฟเฟกต์เงาฟุ้งๆ ให้ปุ่มเดิมของคุณ */
+    box-shadow: 0 0 15px rgba(255, 64, 129, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: glowing 2s infinite;
+}
+
+@keyframes glowing {
+    0% { box-shadow: 0 0 5px #ff4081; }
+    50% { box-shadow: 0 0 25px #ff4081, 0 0 35px #ff80ab; }
+    100% { box-shadow: 0 0 5px #ff4081; }
+}
+
+/* แถม: เมื่อเอาเมาส์ไปชี้ ปุ่มจะขยายใหญ่นิดนึง */
+.love-button:hover {
+    transform: scale(1.1);
+}
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5); /* พื้นหลังดำจางๆ */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    position: relative;
+    animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.close {
+    position: absolute;
+    right: 15px; top: 10px;
+    font-size: 28px; cursor: pointer;
+}
+.polaroid-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; /* เพื่อให้ยังกดปุ่มบนหน้าเว็บได้ */
+    z-index: 1;
+}
+
+.polaroid {
+    position: absolute;
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 150px;
+    opacity: 0; /* เริ่มต้นให้ซ่อนไว้ */
+    transition: opacity 1s;
+    animation: floatAround 20s infinite linear;
+}
+
+.polaroid img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.polaroid p {
+    text-align: center;
+    font-family: 'Itim', cursive; /* ใช้ฟอนต์ลายมือจะน่ารักมาก */
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: #555;
+}
+
+/* กำหนดตำแหน่งเริ่มต้นที่ต่างกัน */
+.p1 { top: 10%; left: 5%; animation-delay: 0s; transform: rotate(-10deg); }
+.p2 { top: 50%; right: 10%; animation-delay: 5s; transform: rotate(15deg); }
+.p3 { bottom: 15%; left: 15%; animation-delay: 10s; transform: rotate(-5deg); }
+
+@keyframes floatAround {
+    0% { opacity: 0; transform: translateY(20px) rotate(-10deg); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-50px) rotate(10deg); }
+}
+/* พื้นหลังโหมดกลางคืน (น้ำเงินเข้มละมุน) */
+body.night-mode {
+    background: linear-gradient(-45deg, #2c3e50, #4ca1af, #2c3e50, #000000);
+    background-size: 400% 400%;
+}
+
+/* สร้างดาวระยิบระยับ */
+.stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    display: none; /* ปิดไว้ก่อน จะเปิดเฉพาะตอนกลางคืน */
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle var(--duration) infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+    </style>
+</head>
+<body>
+<div class="polaroid-container">
+    <div class="polaroid p1"><img src="pic1.png"><p>Memory 1</p></div>
+    <div class="polaroid p2"><img src="pic2.png"><p>Memory 2</p></div>
+    <div class="polaroid p3"><img src="pic3.png"><p>Memory 3</p></div>
+</div>
+<div id="star-container" class="stars"></div>
+    <div class="container">
+    <h3 id="greeting-text" style="color: #666; font-weight: normal; margin-bottom: 5px;"></h3>
+    
+    <h1>รักเค้ามั้ย?</h1> <div class="button-group">
+        <button class="love-button" onclick="createHearts()">รัก ❤️</button>
+        <button id="no-btn" class="love-button" style="background-color: #95a5a6;">ไม่รัก</button>
+    </div>
+</div> ```
+    <script>
+    
+        function createHearts() {
+            confetti({
+  particleCount: 150,
+  spread: 70,
+  origin: { y: 0.6 }
+});
+            const song = document.getElementById("mySong");
+            if (song) song.play();
+
+            // เปลี่ยนข้อความหัวข้อ
+            document.querySelector('h1').innerText = "รักเหมือนกันนนน 🥰";
+
+            // รายการของที่จะให้ลอย (Text & Images)
+            const floatingItems = [
+                { type: 'text', content: '💖' },
+                { type: 'text', content: 'รักนะ' },
+                { type: 'text', content: 'คนสวยยยย ❤️' },
+                { type: 'text', content: 'คิดถึงจัง' },
+                { type: 'text', content: 'น่ารักจังเลยยยย' },
+                { type: 'image', content: 'pic1.png' },
+                { type: 'image', content: 'pic2.png' },
+                { type: 'image', content: 'pic3.png' }
+            ];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const floater = document.createElement('div');
+                    floater.classList.add('heart');
+
+                    const randomItem = floatingItems[Math.floor(Math.random() * floatingItems.length)];
+
+                    if (randomItem.type === 'text') {
+                        floater.innerHTML = randomItem.content;
+                        floater.style.fontSize = Math.random() * 15 + 15 + 'px';
+                    } else {
+                        const img = document.createElement('img');
+                        img.src = randomItem.content; // อย่าลืมเอารูป pic1.png มาใส่ในโฟลเดอร์นะ!
+                        img.style.width = Math.random() * 30 + 30 + 'px';
+                        img.style.borderRadius = '50%';
+                        floater.appendChild(img);
+                    }
+
+                    floater.style.left = Math.random() * 100 + 'vw';
+                    floater.style.bottom = '-50px';
+                    const duration = Math.random() * 2 + 3;
+                    floater.style.animationDuration = duration + 's';
+                    document.body.appendChild(floater);
+
+                    setTimeout(() => { floater.remove(); }, duration * 1000);
+                }, i * 60);
+            }setTimeout(openModal, 2000); // อีก 2 วินาทีหลังจากกดปุ่ม ให้กล่องข้อความเด้งขึ้นมา
+        } // ปีกกาปิดฟังก์ชันตัวนี้สำคัญมาก ห้ามหาย!
+function moveButton() {
+    const btn = document.getElementById('no-btn');
+    // สุ่มตำแหน่งใหม่ในหน้าจอ
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.position = 'absolute';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+}
+// ตัวแปรเก็บข้อความที่ต้องการพิมพ์
+const text = "รักมั้ยยยย ❤️";
+let index = 0;
+
+function typeWriter() {
+    if (index < text.length) {
+        // หาตัว h1 แล้วค่อยๆ เติมตัวอักษรลงไป
+        document.querySelector('h1').innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 150); // ความเร็วในการพิมพ์ (ยิ่งน้อยยิ่งเร็ว)
+    }
+}
+function openModal() {
+    document.getElementById('love-modal').style.display = "block";
+}
+
+function closeModal() {
+    document.getElementById('love-modal').style.display = "none";
+}
+
+// ไปเพิ่มคำสั่ง openModal() ไว้ในฟังก์ชัน createHearts() เดิมของคุณด้วยนะ
+// เช่นใส่ไว้บรรทัดสุดท้ายของ createHearts():
+// setTimeout(openModal, 2000);
+// สั่งให้เริ่มพิมพ์ทันทีที่โหลดหน้าเว็บเสร็จ
+window.onload = function() {
+    document.querySelector('h1').innerHTML = ""; // ล้างตัวหนังสือเดิมก่อน
+    document.querySelector('h1').classList.add('typewriter');
+    typeWriter();
+};
+document.addEventListener('mousemove', function(e) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = e.clientX + 'px';
+            heart.style.top = e.clientY + 'px';
+            heart.style.fontSize = '15px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '999';
+            heart.style.animation = 'fadeOut 1s forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1000);
+        });
+        function checkTimeAndSetTheme() {
+    const hour = new Date().getHours();
+    const isNight = hour >= 18 || hour < 6; // หลัง 6 โมงเย็นถึง 6 โมงเช้า = กลางคืน
+
+    if (isNight) {
+        document.body.classList.add('night-mode');
+        document.getElementById('star-container').style.display = 'block';
+        createStars(); // สั่งให้สร้างดาว
+    }
+}
+
+function createStars() {
+    const container = document.getElementById('star-container');
+    for (let i = 0; i < 50; i++) { // สร้างดาว 50 ดวง
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+        container.appendChild(star);
+    }
+}
+
+// เรียกใช้งานทันทีที่โหลดหน้าเว็บ
+checkTimeAndSetTheme();
+function checkTimeAndSetTheme() {
+    const hour = new Date().getHours();
+    let greeting = "";
+    
+    // 1. เช็กเวลาเพื่อกำหนดคำทักทาย
+    if (hour >= 5 && hour < 12) {
+        greeting = "มอนิ่งนะคับคนสวยย ขอให้เป็นเช้าที่สดใสนะะะ ☀️";
+    } else if (hour >= 12 && hour < 18) {
+        greeting = "เที่ยงแล้ว อย่าลืมหาอะไรอร่อยๆ กินนะค้บบ 🍱";
+    } else if (hour >= 18 && hour < 22) {
+        greeting = "เย็นแล้วนะ พักผ่อนได้แล้วครับคนเก่ง หรือถ้าอยากเล่าอะไรให้ฟัง เล่าได้น้า ชินฟังอยู่ 🍵";
+    } else {
+        greeting = "ดึกแล้วนะ ฝันดีนะครับ เก่งมากๆเลย 🌙";
+    }
+
+    // 2. นำคำทักทายไปใส่ในหน้าเว็บ (ต้องสร้าง ID ชื่อ 'greeting-text' รอไว้)
+    const greetingElement = document.getElementById('greeting-text');
+    if (greetingElement) {
+        greetingElement.innerText = greeting;
+    }
+
+    // 3. เช็กโหมดกลางวัน/กลางคืน (เหมือนเดิม)
+    const isNight = hour >= 18 || hour < 6;
+    if (isNight) {
+        document.body.classList.add('night-mode');
+        document.getElementById('star-container').style.display = 'block';
+        createStars();
+    }
+}
+    </script>
+    <audio id="mySong" src="love-song.mp3"></audio>
+    <div id="love-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>ถึง Thamonwwan ❤️</h2>
+        <p>ฝากดวงจันทร์บอกเชอร์ในทุกๆคืนเลยนะว่า</p>
+        <p style="font-size: 1.1rem; color: #d32f2f;">"เรารักเชอร์มากๆ เชอร์สวยมากๆในสายตาเรา ที่หยอกก็คือหยอกน้า แต่ในความเป็นจริงคือมองเชอร์สวยคนเดียววว เชอร์น่ารักมากด้วย อยากหอมๆซักพันครั้ง อยากหอมๆทั้งวันเลยยย เชอร์เหมือนดอกไม้เลย เพราะเราชอบดอกไม้ แล้วเชอร์ก็คือดอกไม้ป่า หลายสีสัน แต่ก็เข้ากัน หลายอารมณ์แต่ก็อยากอยู่ด้วยกัน นํ้าเงินบ้าง ชมพูบ้าง ม่วงบ้าง เหลืองบ้าง มันสวยมากๆเลย เราอยากบอกฝันดี บอกมอนิ่ง คอยชมเชอร์ แล้วก็ให้เชอร์ชม บอกรักกันทุกๆวันเลยน้า"</p>
+        <p>-ชิน-</p>
+    </div>
+</div>
+</body>
+</html>
